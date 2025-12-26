@@ -1,0 +1,267 @@
+:root {
+    --bg-color: #f0f2f5;
+    --container-bg: #ffffff;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --text-tertiary: #555555;
+    --input-border: #ddd;
+    --input-bg: #ffffff;
+    --input-text: #000000;
+    --interval-bg: #f8f9fa;
+    --interval-border: #e9ecef;
+    --btn-primary: #007bff;
+    --btn-primary-hover: #0056b3;
+    --btn-secondary: #6c757d;
+    --btn-secondary-hover: #5a6268;
+    --btn-remove: #ff4d4d;
+    --btn-remove-hover: #cc0000;
+    --result-bg: #e8f5e9;
+    --result-border: #c8e6c9;
+    --result-title: #2e7d32;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --container-bg: #1e1e1e;
+    --text-primary: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    --text-tertiary: #a0a0a0;
+    --input-border: #444;
+    --input-bg: #2d2d2d;
+    --input-text: #e0e0e0;
+    --interval-bg: #252525;
+    --interval-border: #333;
+    --btn-primary: #1e88e5;
+    --btn-primary-hover: #1565c0;
+    --btn-secondary: #546e7a;
+    --btn-secondary-hover: #455a64;
+    --btn-remove: #ef5350;
+    --btn-remove-hover: #c62828;
+    --result-bg: #1b5e20;
+    --result-border: #2e7d32;
+    --result-title: #a5d6a7;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--text-primary);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    background-color: var(--container-bg);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px var(--shadow-color);
+    width: 100%;
+    max-width: 500px;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* Toggle Theme Button */
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-primary);
+    padding: 0;
+    width: auto;
+    margin: 0;
+}
+
+.theme-toggle svg {
+    transition: transform 0.3s;
+}
+
+[data-theme="dark"] .sun-icon {
+    display: none;
+}
+
+[data-theme="light"] .moon-icon, 
+body:not([data-theme]) .moon-icon {
+    display: none; /* Oculta lua se não tiver tema definido (assume light) */
+}
+
+/* Ajuste para quando data-theme="dark" a lua aparece */
+[data-theme="dark"] .moon-icon {
+    display: block;
+}
+
+h1 {
+    text-align: center;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+h2 {
+    font-size: 1.1rem;
+    color: var(--text-tertiary);
+    margin-bottom: 0.5rem;
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--input-border);
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+/* Estilos para Intervalos */
+.interval-item {
+    background-color: var(--interval-bg);
+    border: 1px solid var(--interval-border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.interval-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.interval-title {
+    font-weight: 600;
+    color: var(--text-tertiary);
+    font-size: 0.95rem;
+}
+
+.remove-interval-btn {
+    background-color: var(--btn-remove);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.remove-interval-btn:hover {
+    background-color: var(--btn-remove-hover);
+}
+
+.time-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.time-block {
+    flex: 1;
+}
+
+.time-block label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.time-inputs {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.time-inputs input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--input-border);
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* Botões */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-bottom: 1rem;
+}
+
+#calcular-btn {
+    background-color: var(--btn-primary);
+    color: white;
+    margin-bottom: 0; /* Último botão não precisa de margem */
+}
+
+#calcular-btn:hover {
+    background-color: var(--btn-primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--btn-secondary);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: var(--btn-secondary-hover);
+}
+
+/* Resultado */
+#resultado {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: var(--result-bg);
+    border: 1px solid var(--result-border);
+    border-radius: 5px;
+}
+
+#resultado.hidden {
+    display: none;
+}
+
+#resultado h3 {
+    color: var(--result-title);
+    margin-bottom: 0.5rem;
+}
+
+#resultado p {
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+#resultado span {
+    font-weight: bold;
+}
